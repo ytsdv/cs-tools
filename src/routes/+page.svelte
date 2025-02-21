@@ -38,6 +38,10 @@
 	];
 </script>
 
+<svelte:head>
+	<title>CS Tools</title>
+</svelte:head>
+
 <main class="min-h-screen bg-gray-900 p-8 text-white">
 	<div class="mx-auto max-w-4xl">
 		<div class="mb-8 flex gap-2">
@@ -45,7 +49,7 @@
 				type="text"
 				placeholder="Google"
 				bind:value={searchTerm}
-				class="rounded-md bg-gray-800 p-2"
+				class="focus:ring-primary-500 rounded-md bg-gray-800 p-2 focus:outline-none"
 			/>
 			<button
 				class="bg-primary-500 hover:bg-primary-600 focus:ring-primary-500 text-primary-950 cursor-pointer rounded-md px-4 py-2 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"

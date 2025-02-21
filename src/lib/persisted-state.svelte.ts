@@ -39,10 +39,8 @@ export class PersistedState<T> {
         this.#current = initialValue;
         this.#key = key;
         this.#serializer = serializer;
-        console.log("yo");
 
         if (!browser) return;
-        console.log("yo2");
 
         const storage = getStorage(storageType, window);
         this.#storage = storage;
