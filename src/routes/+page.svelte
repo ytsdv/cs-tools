@@ -31,6 +31,10 @@
 			href: 'https://faceitfinder.com',
 			title: '🔍 FaceitFinder'
 		},
+		{
+			href: 'https://cybershoke.net/de/cs2/servers/dm',
+			title: '🔫 DM Servers'
+		},
 		...maps.map((map) => ({
 			href: `https://csnades.gg/${map.name}`,
 			title: `${map.emoji} ${map.name.charAt(0).toUpperCase() + map.name.slice(1)}`
@@ -50,6 +54,11 @@
 				placeholder="Google"
 				bind:value={searchTerm}
 				class="focus:ring-primary-500 rounded-md bg-gray-800 p-2 focus:outline-none"
+				onkeydown={(e) => {
+					if (e.key === 'Enter') {
+						handleSearch();
+					}
+				}}
 			/>
 			<button
 				class="bg-primary-500 hover:bg-primary-600 focus:ring-primary-500 text-primary-950 cursor-pointer rounded-md px-4 py-2 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
