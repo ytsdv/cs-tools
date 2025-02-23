@@ -1,0 +1,12 @@
+{
+	"rewrites": [
+		{
+			"source": "/e/js/script.js",
+			"destination": "https://plausible.io/js/script.js"
+		},
+		{
+			"source": "/e/api/event",
+			"destination": "https://plausible.io/api/event"
+		}
+	]
+}

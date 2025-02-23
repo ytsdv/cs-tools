@@ -4,11 +4,7 @@
 </script>
 
 <svelte:head>
-	<script
-		defer
-		data-domain="cs.dstyv.lol"
-		src="https://plausible.dstyv.lol/js/script.outbound-links.js"
-	></script>
+	<script defer data-domain="cs.dstyv.lol" src="/e/js/script.outbound-links.js"></script>
 	<script>
 		window.plausible =
 			window.plausible ||
