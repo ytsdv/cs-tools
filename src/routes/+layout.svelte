@@ -6,23 +6,15 @@
 <svelte:head>
 	<script
 		defer
-		data-domain="cs.dstyv.lol"
-		src="/e/js/script.outbound-links.js"
-		data-api="/e/api/event"
+		src="/e/js/script.js"
+		data-website-id="0b7d54f8-323b-430b-8ffa-3405467ebb93"
 	></script>
-	<script>
-		window.plausible =
-			window.plausible ||
-			function () {
-				(window.plausible.q = window.plausible.q || []).push(arguments);
-			};
-	</script>
 </svelte:head>
 
-<div class="min-h-screen bg-gray-900">
+<div class="min-h-screen bg-gray-900 text-white">
 	<header class="border-b border-gray-800 bg-gray-900 p-4">
 		<div class="mx-auto flex max-w-4xl items-center justify-between">
-			<h1 class="text-xl font-bold text-white">
+			<h1 class="text-xl font-bold">
 				<a href="/">
 					CS<span class="text-primary-500">Tools</span>
 				</a>

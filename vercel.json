@@ -2,15 +2,7 @@
 	"rewrites": [
 		{
 			"source": "/e/js/script.js",
-			"destination": "https://plausible.dstyv.lol/js/script.js"
-		},
-		{
-			"source": "/e/js/script.outbound-links.js",
-			"destination": "https://plausible.dstyv.lol/js/script.outbound-links.js"
-		},
-		{
-			"source": "/e/api/event",
-			"destination": "https://plausible.dstyv.lol/api/event"
+			"destination": "https://umami.dstyv.lol/script.js"
 		}
 	]
 }
