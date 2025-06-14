@@ -1,14 +1,17 @@
 <script lang="ts">
-	import '../app.css';
+	import { dev } from '$app/environment';
+import '../app.css';
 	let { children } = $props();
 </script>
 
 <svelte:head>
-	<script
-		defer
-		src="/e/js/script.js"
-		data-website-id="0b7d54f8-323b-430b-8ffa-3405467ebb93"
-	></script>
+	{#if !dev}
+		<script
+			defer
+			src="/e/js/script.js"
+			data-website-id="0b7d54f8-323b-430b-8ffa-3405467ebb93"
+		></script>
+	{/if}
 </svelte:head>
 
 <div class="min-h-screen bg-gray-900 text-white">
