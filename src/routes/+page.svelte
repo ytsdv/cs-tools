@@ -1,21 +1,25 @@
 <script lang="ts">
 	import DashboardCard from './DashboardCard.svelte';
 	import { PersistedState } from '$lib/persisted-state.svelte';
-	import { Trash2, Plus } from 'lucide-svelte';
+	import { Trash2, Plus, GripVertical } from 'lucide-svelte';
 
 	interface Card {
 		id: number;
 		href: string;
 		title: string;
 		isCustom?: boolean;
+		position: number;
 	}
 
 	let searchTerm = $state('');
 	let showAddForm = $state(false);
 	let newCardTitle = $state('');
 	let newCardLink = $state('');
+	let draggedCard: Card | null = $state(null);
+	let dragOverIndex = $state(-1);
 
 	const customCards = new PersistedState<Card[]>('custom-cards', []);
+	const cardPositions = new PersistedState<Record<number, number>>('card-positions', {});
 
 	const handleSearch = () => {
 		const url = new URL('https://google.com/search');
@@ -26,11 +30,13 @@
 	const handleAddCard = () => {
 		if (!newCardTitle.trim() || !newCardLink.trim()) return;
 
+		const currentCards = [...defaultCards, ...customCards.current];
 		const newCard: Card = {
 			id: Date.now(),
 			href: newCardLink,
 			title: newCardTitle,
-			isCustom: true
+			isCustom: true,
+			position: currentCards.length
 		};
 
 		customCards.current = [...customCards.current, newCard];
@@ -43,6 +49,60 @@
 
 	const handleDeleteCard = (cardId: number) => {
 		customCards.current = customCards.current.filter((card) => card.id !== cardId);
+		// Remove position from storage
+		const newPositions = { ...cardPositions.current };
+		delete newPositions[cardId];
+		cardPositions.current = newPositions;
+	};
+
+	const handleDragStart = (e: DragEvent, card: Card) => {
+		draggedCard = card;
+		if (e.dataTransfer) {
+			e.dataTransfer.effectAllowed = 'move';
+		}
+	};
+
+	const handleDragOver = (e: DragEvent, index: number) => {
+		e.preventDefault();
+		dragOverIndex = index;
+		if (e.dataTransfer) {
+			e.dataTransfer.dropEffect = 'move';
+		}
+	};
+
+	const handleDragLeave = () => {
+		dragOverIndex = -1;
+	};
+
+	const handleDrop = (e: DragEvent, targetIndex: number) => {
+		e.preventDefault();
+		dragOverIndex = -1;
+
+		if (!draggedCard) return;
+
+		const currentCards = allCards;
+		const draggedIndex = currentCards.findIndex((card) => card.id === draggedCard!.id);
+
+		if (draggedIndex === targetIndex) return;
+
+		// Create new array with reordered cards
+		const newCards = [...currentCards];
+		const [removed] = newCards.splice(draggedIndex, 1);
+		newCards.splice(targetIndex, 0, removed);
+
+		// Update positions
+		const newPositions: Record<number, number> = {};
+		newCards.forEach((card, index) => {
+			newPositions[card.id] = index;
+		});
+		cardPositions.current = newPositions;
+
+		draggedCard = null;
+	};
+
+	const handleDragEnd = () => {
+		draggedCard = null;
+		dragOverIndex = -1;
 	};
 
 	const maps = [
@@ -59,32 +119,44 @@
 		{
 			id: 1,
 			href: '/crosshair',
-			title: '🎯 Crosshair Vault'
+			title: '🎯 Crosshair Vault',
+			position: 0
 		},
 		{
 			id: 2,
 			href: 'https://csstats.gg',
-			title: '📊 CS Stats'
+			title: '📊 CS Stats',
+			position: 1
 		},
 		{
 			id: 3,
 			href: 'https://faceitfinder.com',
-			title: '🔍 FaceitFinder'
+			title: '🔍 FaceitFinder',
+			position: 2
 		},
 		{
 			id: 4,
 			href: 'https://cybershoke.net/de/cs2/servers/dm',
-			title: '🔫 DM Servers'
+			title: '🔫 DM Servers',
+			position: 3
 		},
 		...maps.map((map, index) => ({
 			id: index + 5,
 			href: `https://csnades.gg/${map.name}`,
-			title: `${map.emoji} ${map.name.charAt(0).toUpperCase() + map.name.slice(1)}`
+			title: `${map.emoji} ${map.name.charAt(0).toUpperCase() + map.name.slice(1)}`,
+			position: index + 4
 		}))
 	]);
 
-	// Combine default cards with custom cards
-	const allCards = $derived([...defaultCards, ...customCards.current]);
+	// Combine and sort cards by position
+	const allCards = $derived.by(() => {
+		const combined = [...defaultCards, ...customCards.current];
+		return combined.sort((a, b) => {
+			const posA = cardPositions.current[a.id] ?? a.position;
+			const posB = cardPositions.current[b.id] ?? b.position;
+			return posA - posB;
+		});
+	});
 </script>
 
 <svelte:head>
@@ -179,9 +251,29 @@
 		{/if}
 
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-			{#each allCards as card}
-				<div class="relative">
+			{#each allCards as card, index}
+				<div
+					role="listitem"
+					class="group relative"
+					draggable="true"
+					ondragstart={(e) => handleDragStart(e, card)}
+					ondragover={(e) => handleDragOver(e, index)}
+					ondragleave={handleDragLeave}
+					ondrop={(e) => handleDrop(e, index)}
+					ondragend={handleDragEnd}
+					class:opacity-50={draggedCard?.id === card.id}
+					class:ring-2={dragOverIndex === index}
+					class:ring-blue-500={dragOverIndex === index}
+				>
+					<!-- Drag Handle -->
+					<div
+						class="absolute top-2 left-2 z-10 cursor-grab opacity-0 transition-opacity group-hover:opacity-100 active:cursor-grabbing"
+					>
+						<GripVertical class="h-5 w-5 text-gray-400" />
+					</div>
+
 					<DashboardCard {...card} />
+
 					{#if card.isCustom}
 						<button
 							class="absolute -top-2 -right-2 rounded-full bg-red-600 p-1 text-white transition-colors hover:bg-red-700 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-900 focus:outline-none"
