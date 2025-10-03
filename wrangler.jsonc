@@ -16,5 +16,11 @@
 	},
 	"observability": {
 		"enabled": true
-	}
+	},
+	"routes": [
+		{
+			"pattern": "cs.dstyv.lol",
+			"custom_domain": true
+		}
+	]
 }
