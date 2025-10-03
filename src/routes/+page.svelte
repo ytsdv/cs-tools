@@ -106,12 +106,12 @@
 	};
 
 	const maps = [
-		{ name: 'anubis', emoji: '🏺' },
 		{ name: 'dust2', emoji: '🏜️' },
 		{ name: 'inferno', emoji: '🏰' },
 		{ name: 'mirage', emoji: '🌴' },
 		{ name: 'nuke', emoji: '☢️' },
 		{ name: 'ancient', emoji: '⛩️' },
+		{ name: 'overpass', emoji: '🗼' },
 		{ name: 'train', emoji: '🚂' }
 	];
 
