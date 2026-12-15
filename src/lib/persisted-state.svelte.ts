@@ -1,4 +1,4 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 
 type Serializer<T> = {
     serialize: (value: T) => string;

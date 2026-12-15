@@ -5,15 +5,10 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "cs-tools",
-	"main": ".svelte-kit/cloudflare/_worker.js",
 	"compatibility_date": "2025-10-03",
 	"compatibility_flags": ["nodejs_als"],
 	"workers_dev": false,
 	"preview_urls": false,
-	"assets": {
-		"binding": "ASSETS",
-		"directory": ".svelte-kit/cloudflare"
-	},
 	"observability": {
 		"enabled": true
 	},

@@ -1,7 +1,8 @@
 <script lang="ts">
 	import DashboardCard from './DashboardCard.svelte';
-	import { PersistedState } from '$lib/persisted-state.svelte';
-	import { Trash2, Plus, GripVertical } from 'lucide-svelte';
+	import { resolve } from '$app/paths';
+	import { PersistedState } from '#lib/persisted-state.svelte.ts';
+	import { Trash2, Plus, GripVertical } from '@lucide/svelte';
 
 	interface Card {
 		id: number;
@@ -118,7 +119,7 @@
 	let defaultCards = $state<Card[]>([
 		{
 			id: 1,
-			href: '/crosshair',
+			href: resolve('/crosshair'),
 			title: '🎯 Crosshair Vault',
 			position: 0
 		},
@@ -251,7 +252,7 @@
 		{/if}
 
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-			{#each allCards as card, index}
+			{#each allCards as card, index (card.id)}
 				<div
 					role="listitem"
 					class="group relative"

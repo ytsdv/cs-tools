@@ -1,21 +1,28 @@
 <script lang="ts">
-	import { decodeCrosshairShareCode } from '$lib/crosshair/sharecode';
-	import { PersistedState } from '$lib/persisted-state.svelte';
-	import type { SavedCrosshair } from '$lib/types';
+	import { decodeCrosshairShareCode } from '#lib/crosshair/sharecode.ts';
+	import { PersistedState } from '#lib/persisted-state.svelte.ts';
+	import type { SavedCrosshair } from '#lib/types.ts';
 	import SavedCrosshairList from './SavedCrosshairList.svelte';
+	import { resolve } from '$app/paths';
 
 	const savedCrosshairs = new PersistedState<SavedCrosshair[]>('saved-crosshairs', []);
 
 	let crosshairCode = '';
 	let crosshairName = '';
+	let errorMessage = '';
 
 	const handleSubmit = () => {
+		errorMessage = '';
+
 		if (!crosshairCode.trim() || !crosshairName.trim()) return;
 
-		console.log(crosshairCode);
+		try {
+			decodeCrosshairShareCode(crosshairCode);
+		} catch {
+			errorMessage = 'Invalid crosshair code';
+			return;
+		}
 
-		const decodedCrosshair = decodeCrosshairShareCode(crosshairCode);
-		console.log(decodedCrosshair);
 		// Add new crosshair to saved list
 		savedCrosshairs.current = [
 			...savedCrosshairs.current,
@@ -42,7 +49,7 @@
 
 <main class="min-h-screen bg-gray-900 px-4 py-12 sm:px-6 lg:px-8">
 	<div class="mx-auto max-w-md">
-		<a href="/" class="mb-4 flex items-center gap-2 text-gray-400 hover:text-gray-300">
+		<a href={resolve('/')} class="mb-4 flex items-center gap-2 text-gray-400 hover:text-gray-300">
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
 				width="24"
@@ -78,6 +85,10 @@
 							required
 						/>
 					</div>
+
+					{#if errorMessage}
+						<p class="text-sm text-red-400" role="alert">{errorMessage}</p>
+					{/if}
 
 					<div>
 						<label for="crosshairName" class="mb-1 block text-sm font-medium text-gray-300">
