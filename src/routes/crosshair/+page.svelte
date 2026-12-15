@@ -9,14 +9,20 @@
 
 	let crosshairCode = '';
 	let crosshairName = '';
+	let errorMessage = '';
 
 	const handleSubmit = () => {
+		errorMessage = '';
+
 		if (!crosshairCode.trim() || !crosshairName.trim()) return;
 
-		console.log(crosshairCode);
+		try {
+			decodeCrosshairShareCode(crosshairCode);
+		} catch {
+			errorMessage = 'Invalid crosshair code';
+			return;
+		}
 
-		const decodedCrosshair = decodeCrosshairShareCode(crosshairCode);
-		console.log(decodedCrosshair);
 		// Add new crosshair to saved list
 		savedCrosshairs.current = [
 			...savedCrosshairs.current,
@@ -79,6 +85,10 @@
 							required
 						/>
 					</div>
+
+					{#if errorMessage}
+						<p class="text-sm text-red-400" role="alert">{errorMessage}</p>
+					{/if}
 
 					<div>
 						<label for="crosshairName" class="mb-1 block text-sm font-medium text-gray-300">
