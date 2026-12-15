@@ -1,8 +1,9 @@
 <script lang="ts">
-	import { decodeCrosshairShareCode } from '$lib/crosshair/sharecode';
-	import { PersistedState } from '$lib/persisted-state.svelte';
-	import type { SavedCrosshair } from '$lib/types';
+	import { decodeCrosshairShareCode } from '#lib/crosshair/sharecode.ts';
+	import { PersistedState } from '#lib/persisted-state.svelte.ts';
+	import type { SavedCrosshair } from '#lib/types.ts';
 	import SavedCrosshairList from './SavedCrosshairList.svelte';
+	import { resolve } from '$app/paths';
 
 	const savedCrosshairs = new PersistedState<SavedCrosshair[]>('saved-crosshairs', []);
 
@@ -42,7 +43,7 @@
 
 <main class="min-h-screen bg-gray-900 px-4 py-12 sm:px-6 lg:px-8">
 	<div class="mx-auto max-w-md">
-		<a href="/" class="mb-4 flex items-center gap-2 text-gray-400 hover:text-gray-300">
+		<a href={resolve('/')} class="mb-4 flex items-center gap-2 text-gray-400 hover:text-gray-300">
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
 				width="24"

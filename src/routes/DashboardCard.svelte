@@ -9,6 +9,8 @@
 	const target = $state(href.startsWith('http') ? '_blank' : '_self');
 </script>
 
+<!-- The href can be external or user-made. Internal links get resolve() where the card is defined. -->
+<!-- eslint-disable svelte/no-navigation-without-resolve -->
 <a
 	{href}
 	{target}
@@ -17,3 +19,4 @@
 >
 	<h2 class="text-xl font-semibold">{title}</h2>
 </a>
+<!-- eslint-enable svelte/no-navigation-without-resolve -->

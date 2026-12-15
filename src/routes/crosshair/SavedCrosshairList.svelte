@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { SavedCrosshair } from '$lib/types';
-	import { Copy, Trash2 } from 'lucide-svelte';
+	import type { SavedCrosshair } from '#lib/types.ts';
+	import { Copy, Trash2 } from '@lucide/svelte';
 	import CrosshairPreview from './CrosshairPreview.svelte';
 
 	type Props = {
@@ -12,7 +12,7 @@
 	const { savedCrosshairs, handleCopy, handleDelete }: Props = $props();
 </script>
 
-{#each savedCrosshairs as crosshair, index}
+{#each savedCrosshairs as crosshair, index (index)}
 	<div class="rounded-lg bg-gray-700 p-4 shadow-sm transition-shadow hover:shadow-md">
 		<div class="flex items-start justify-between">
 			<div>

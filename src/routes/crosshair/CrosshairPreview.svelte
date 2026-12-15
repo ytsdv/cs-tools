@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { drawCrosshair } from '$lib/crosshair/crosshair';
-	import { decodeCrosshairShareCode } from '$lib/crosshair/sharecode';
-	import type { SavedCrosshair } from '$lib/types';
+	import { drawCrosshair } from '#lib/crosshair/crosshair.ts';
+	import { decodeCrosshairShareCode } from '#lib/crosshair/sharecode.ts';
+	import type { SavedCrosshair } from '#lib/types.ts';
 	import { onMount } from 'svelte';
 
 	type Props = {

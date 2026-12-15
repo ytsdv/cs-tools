@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { dev } from '$app/environment';
+	import { dev } from '$app/env';
+	import { resolve } from '$app/paths';
 import '../app.css';
 	let { children } = $props();
 </script>
@@ -18,7 +19,7 @@ import '../app.css';
 	<header class="border-b border-gray-800 bg-gray-900 p-4">
 		<div class="mx-auto flex max-w-4xl items-center justify-between">
 			<h1 class="text-xl font-bold">
-				<a href="/">
+				<a href={resolve('/')}>
 					CS<span class="text-primary-500">Tools</span>
 				</a>
 			</h1>
