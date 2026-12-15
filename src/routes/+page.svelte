@@ -124,20 +124,8 @@
 			position: 0
 		},
 		{
-			id: 2,
-			href: 'https://csstats.gg',
-			title: '📊 CS Stats',
-			position: 1
-		},
-		{
-			id: 3,
-			href: 'https://faceitfinder.com',
-			title: '🔍 FaceitFinder',
-			position: 2
-		},
-		{
 			id: 4,
-			href: 'https://cybershoke.net/de/cs2/servers/dm',
+			href: 'https://warmupserver.net/servers/eu',
 			title: '🔫 DM Servers',
 			position: 3
 		},
