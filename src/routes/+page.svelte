@@ -12,7 +12,7 @@
 		position: number;
 	}
 
-	let searchTerm = $state('');
+	let searchQuery = $state('');
 	let showAddForm = $state(false);
 	let newCardTitle = $state('');
 	let newCardLink = $state('');
@@ -21,12 +21,6 @@
 
 	const customCards = new PersistedState<Card[]>('custom-cards', []);
 	const cardPositions = new PersistedState<Record<number, number>>('card-positions', {});
-
-	const handleSearch = () => {
-		const url = new URL('https://google.com/search');
-		url.searchParams.set('q', searchTerm);
-		window.open(url.toString(), '_blank');
-	};
 
 	const handleAddCard = () => {
 		if (!newCardTitle.trim() || !newCardLink.trim()) return;
@@ -154,23 +148,23 @@
 
 <main class="min-h-screen bg-gray-900 p-8 text-white">
 	<div class="mx-auto max-w-4xl">
-		<div class="mb-8 flex gap-2">
+		<!-- The Enter key submits the form. The Search button is a link, so a middle-click opens a new tab. -->
+		<form class="mb-8 flex gap-2" action="https://www.google.com/search" method="get" target="_blank">
 			<input
 				type="text"
+				name="q"
 				placeholder="Google"
-				bind:value={searchTerm}
+				bind:value={searchQuery}
 				class="focus:ring-primary-500 rounded-md bg-gray-800 p-2 focus:outline-none"
-				onkeydown={(e) => {
-					if (e.key === 'Enter') {
-						handleSearch();
-					}
-				}}
 			/>
-			<button
+			<a
+				href={`https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`}
+				target="_blank"
+				rel="noopener noreferrer"
 				class="bg-primary-500 hover:bg-primary-600 focus:ring-primary-500 text-primary-950 cursor-pointer rounded-md px-4 py-2 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
-				onclick={handleSearch}>Search</button
+				>Search</a
 			>
-		</div>
+		</form>
 
 		<!-- Add Card Button -->
 		<div class="mb-6">
