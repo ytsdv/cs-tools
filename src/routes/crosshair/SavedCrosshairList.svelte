@@ -18,11 +18,11 @@
 			<div>
 				<CrosshairPreview {crosshair} />
 			</div>
-			<div>
+			<div class="min-w-0 flex-1">
 				<h3 class="text-lg font-medium text-white">
 					{crosshair.name}
 				</h3>
-				<p class="mt-1 font-mono text-sm text-gray-300">
+				<p class="mt-1 font-mono text-sm break-all text-gray-300">
 					{crosshair.code}
 				</p>
 			</div>
